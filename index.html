@@ -300,6 +300,7 @@ function waUrl(){return 'https://wa.me/'+(d.g=='Ryan'?'447896643397':'5730456120
 function fin(){f.reset();upd();b.disabled=false;b.textContent=bt;$('#err').hidden=true;$('#ok').hidden=no;$('#no').hidden=!no}
 function bad(){b.disabled=false;b.textContent=bt;$('#wal').href=waUrl();$('#err').hidden=false;$('#ok').hidden=true;$('#no').hidden=true}
 $('#err').hidden=true;$('#ok').hidden=true;$('#no').hidden=true;
+var RF=window.RSVP_FORM;if(RF&&RF.action&&RF.e){b.disabled=true;b.textContent=FT.sending[LI[H.lang]];var bo=new URLSearchParams();for(var kk in RF.e)bo.append(RF.e[kk],String(kk=='o'?d.on:(d[kk]==null?'':d[kk])).slice(0,1500));fetch(RF.action,{method:'POST',mode:'no-cors',body:bo}).then(fin).catch(bad);return}
 if(!RSVP_URL){window.open(waUrl(),'_blank');fin();return}
 b.disabled=true;b.textContent=FT.sending[LI[H.lang]];
 var qs=[];for(var k in d)qs.push(encodeURIComponent(k)+'='+encodeURIComponent(String(d[k]).slice(0,700)));
